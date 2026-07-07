@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Best Bingo - Stake Selection</title>
+    <style>
+        body { background-color: #0d233a; color: white; font-family: Arial, sans-serif; margin: 0; padding: 15px; }
+        .header-title { font-size: 22px; color: #ffd700; font-weight: bold; margin-bottom: 5px; text-align: center; }
+        .balance-box { background: #1a365d; padding: 12px; font-size: 18px; color: #ffd700; border-radius: 8px; margin-bottom: 20px; text-align: center; font-weight: bold; border: 1px solid #2980b9; }
+        .table-header { display: flex; justify-content: space-between; padding: 10px; font-weight: bold; font-size: 13px; color: #a4b3be; border-bottom: 1px solid #1a365d; }
+        .col-left { width: 25%; text-align: left; }
+        .col-mid { width: 45%; text-align: center; }
+        .col-right { width: 30%; text-align: right; }
+        .stake-row { background: #124076; margin: 8px 0; padding: 12px 10px; border-radius: 6px; display: flex; justify-content: space-between; align-items: center; border-left: 4px solid #ffd700; }
+        .stake-amount { font-size: 16px; font-weight: bold; color: #ffffff; }
+        .active-tag { background: #e74c3c; font-size: 10px; padding: 2px 6px; border-radius: 10px; color: white; display: inline-block; margin-bottom: 3px; font-weight: bold; }
+        .player-info { font-size: 12px; color: #00ffcc; }
+        .play-btn { background: #ffd700; color: black; border: none; padding: 8px 18px; border-radius: 20px; font-weight: bold; cursor: pointer; font-size: 14px; }
+        .footer-text { font-size: 11px; color: #7f8c8d; text-align: center; margin-top: 25px; }
+    </style>
+</head>
+<body>
+    <div class="header-title">👑 BEST BINGO 👑</div>
+    <div class="balance-box">💰 የውስጥ ሂሳብ: 10.00 ETB</div>
+    <div class="table-header">
+        <div class="col-left">ውርርድ (Stake)</div>
+        <div class="col-mid">ሁኔታ (Status)</div>
+        <div class="col-right">መጫወቻ</div>
+    </div>
+    <div class="stake-row"><div class="col-left stake-amount">10 ETB</div><div class="col-mid"><span class="active-tag">Active game</span><br><span class="player-info">👥 118 ተጫዋች</span></div><div class="col-right"><button class="play-btn" onclick="selectStake(10)">Play</button></div></div>
+    <div class="stake-row"><div class="col-left stake-amount">20 ETB</div><div class="col-mid"><span class="active-tag">Active game</span><br><span class="player-info">👥 100 ተጫዋች</span></div><div class="col-right"><button class="play-btn" onclick="selectStake(20)">Play</button></div></div>
+    <div class="stake-row"><div class="col-left stake-amount">30 ETB</div><div class="col-mid"><span class="active-tag">Active game</span><br><span class="player-info">👥 85 ተጫዋች</span></div><div class="col-right"><button class="play-btn" onclick="selectStake(30)">Play</button></div></div>
+    <div class="stake-row"><div class="col-left stake-amount">50 ETB</div><div class="col-mid"><span class="active-tag">Active game</span><br><span class="player-info">👥 73 ተጫዋች</span></div><div class="col-right"><button class="play-btn" onclick="selectStake(50)">Play</button></div></div>
+    <div class="stake-row"><div class="col-left stake-amount">100 ETB</div><div class="col-mid"><span class="active-tag" style="background:#2ecc71;">የሚጀመር</span><br><span class="player-info">👥 42 ተጫዋች</span></div><div class="col-right"><button class="play-btn" onclick="selectStake(100)">Play</button></div></div>
+    <div class="stake-row"><div class="col-left stake-amount">200 ETB</div><div class="col-mid"><span class="active-tag" style="background:#2ecc71;">የሚጀመር</span><br><span class="player-info">👥 18 ተጫዋች</span></div><div class="col-right"><button class="play-btn" onclick="selectStake(200)">Play</button></div></div>
+    <div class="stake-row"><div class="col-left stake-amount">500 ETB</div><div class="col-mid"><span class="active-tag" style="background:#8e44ad;">VIP</span><br><span class="player-info">👥 12 ተጫዋች</span></div><div class="col-right"><button class="play-btn" onclick="selectStake(500)">Play</button></div></div>
+    <div class="footer-text">© Best Bingo • Safe • Secure • Trusted</div>
+    <script>
+        function selectStake(amount) {
+            localStorage.setItem('selected_stake', amount);
+            window.location.href = 'cards.html';
+        }
+    </script>
+</body>
+      </html>
+                             
