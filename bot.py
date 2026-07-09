@@ -3,8 +3,7 @@ import sqlite3
 import datetime
 from telegram import Update, ReplyKeyboardMarkup, KeyboardButton, InlineKeyboardButton, InlineKeyboardMarkup, WebAppInfo
 from telegram.ext import Application, CommandHandler, ContextTypes, MessageHandler, filters
-
-TOKEN = os.getenv("8768763085:AAEdQWr1VXjRnhxQihQSsQ8oKT1EFHDqOBU")
+TOKEN = os.getenv("BOT_TOKEN")
 DB_FILE = "bingo_ultimate.db"
 ADMIN_ID = 8760038163 
 ASSISTANT_ID = 8760038163  
