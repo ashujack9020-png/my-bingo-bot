@@ -4,13 +4,13 @@ import datetime
 from telegram import Update, ReplyKeyboardMarkup, KeyboardButton, InlineKeyboardButton, InlineKeyboardMarkup, WebAppInfo
 from telegram.ext import Application, CommandHandler, ContextTypes, MessageHandler, filters
 
-TOKEN = os.getenv("
+TOKEN = os.getenv("8768763085:AAEdQWr1VXjRnhxQihQSsQ8oKT1EFHDqOBU")
 DB_FILE = "bingo_ultimate.db"
-ADMIN_ID = 568903811  
-ASSISTANT_ID = 568903811  
-ADMIN_IDS = [ADMIN_ID, ASSISTANT_ID]
-WEB_APP_URL = "https://github.io" 
-YOUR_TELEGRAM_USERNAME = "የእርስዎ_መለያ"
+ADMIN_ID = 8760038163 
+ASSISTANT_ID = 8760038163  
+ADMIN_IDS = [8760038163, 8760038163]
+WEB_APP_URL = "https://ashujack9020-png.github.io/my-bingo-bot/" 
+YOUR_TELEGRAM_USERNAME = "@ashujack9020"
 LOG_GROUP_ID = -100123456789
 def init_db():
  cursor.execute('''CREATE TABLE IF NOT E = conusers 
