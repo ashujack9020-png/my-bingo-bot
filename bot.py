@@ -24,15 +24,13 @@ def init_db():
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     user_id = update.effective_user.id
     if context.args and context.args.startswith('ref_'):
-        context.user_data['inviter'] = context.args.split('_')
-
+        context.user_data['inviter'] = context.args.split('_')  
     conn = sqlite3.connect(DB_FILE)
     cursor = conn.cursor()
     cursor.execute("SELECT phone FROM users WHERE user_id = ?", (user_id,))
     row = cursor.fetchone()
     conn.close()
-
-    if not row or not row:
+ if not row or not row:
         phone_keyboard = [[KeyboardButton(text="📱 ስልክ ቁጥርዎን ያጋሩ (Share Contact)", request_contact=True)]]
         reply_markup = ReplyKeyboardMarkup(phone_keyboard, resize_keyboard=True, one_time_keyboard=True)
         guard_text = (
@@ -42,8 +40,7 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
         )
         await update.message.reply_text(guard_text, reply_markup=reply_markup, parse_mode="Markdown")
         return
-
-    await show_main_menu(update, context)
+await show_main_menu(update, context)
 async def show_main_menu(update: Update, context: ContextTypes.DEFAULT_TYPE):
     keyboard = [
         ['🎮 Play'],
@@ -59,21 +56,17 @@ async def handle_contact(update: Update, context: ContextTypes.DEFAULT_TYPE):
     contact = update.message.contact
     user_id = contact.user_id
     phone_number = contact.phone_number
-    username = update.effective_user.username or f"User_{user_id}"
-    
+    username = update.effective_user.username or f"User_{user_id}"    
     if contact.user_id != update.effective_user.id:
         await update.message.reply_text("❌ ስህተት! እባክዎ የእራስዎን ስልክ ቁጥር ያጋሩ።")
         return
-
-    conn = sqlite3.connect(DB_FILE)
+ conn = sqlite3.connect(DB_FILE)
     cursor = conn.cursor()
     cursor.execute("INSERT OR REPLACE INTO users (user_id, username, phone, balance) VALUES (?, ?, ?, 10.0)", 
                    (user_id, username, phone_number, 10.0))
     conn.commit()
-    
-    await update.message.reply_text(f"✅ ምዝገባዎ ተጠናቋል!\n🎁 የ **10.00 ETB** ቦነስ ተሰጥቶዎታል።", parse_mode="Markdown")
-
-    inviter_id_str = context.user_data.get('inviter')
+     await update.message.reply_text(f"✅ ምዝገባዎ ተጠናቋል!\n🎁 የ **10.00 ETB** ቦነስ ተሰጥቶዎታል።", parse_mode="Markdown")
+inviter_id_str = context.user_data.get('inviter')
     if inviter_id_str:
         try:
             inviter_id = int(inviter_id_str)
@@ -85,41 +78,33 @@ async def handle_contact(update: Update, context: ContextTypes.DEFAULT_TYPE):
                 except Exception: pass
         except Exception: pass
         context.user_data.pop('inviter', None)
-
-    conn.close()
+conn.close()
     await show_main_menu(update, context)
 async def handle_buttons(update: Update, context: ContextTypes.DEFAULT_TYPE):
     text = update.message.text
     user_id = update.effective_user.id
-    
-    conn = sqlite3.connect(DB_FILE)
+     conn = sqlite3.connect(DB_FILE)
     cursor = conn.cursor()
     cursor.execute("SELECT balance FROM users WHERE user_id = ?", (user_id,))
     row = cursor.fetchone()
     bal = row if row else 10.0
     conn.close()
-    
     if text == '🎮 Play':
         inline_keyboard = InlineKeyboardMarkup([[InlineKeyboardButton(text="🎮 Play Now", web_app=WebAppInfo(url=f"{WEB_APP_URL}?user_id={user_id}"))]])
         await update.message.reply_text("ጨዋታውን ለመክፈት ታች ያለውን ቁልፍ ይጫኑ፦", reply_markup=inline_keyboard)
-        
-    elif text == '💳 Check Balance':
+         elif text == '💳 Check Balance':
         await update.message.reply_text(f"💳 የእርስዎ ቀሪ ሂሳብ፦ *{bal:.2f} ETB*", parse_mode="Markdown")
-        
-    elif text == '🎁 4-Hour Gift':
+         elif text == '🎁 4-Hour Gift':
         now = datetime.datetime.now()
         today = datetime.date.today().isoformat()
         current_hour = now.hour
-        
         if current_hour < 4:
             await update.message.reply_text("🕒 የስጦታ ሰዓት ገና አልደረሰም። ስጦታው የሚጀምረው **ከጠዋቱ 4:00 ሰዓት** ጀምሮ ነው።")
             return
-            
-        conn = sqlite3.connect(DB_FILE)
+            conn = sqlite3.connect(DB_FILE)
         cursor = conn.cursor()
         cursor.execute("SELECT * FROM gift_claims WHERE user_id = ? AND claim_date = ?", (user_id, today))
         already_claimed = cursor.fetchone()
-        
         if already_claimed:
             await update.message.reply_text("❌ **ይቅርታ!** የዛሬውን የ 4 ሰዓት ልዩ ስጦታዎን ቀድመው ወስደዋል። ነገ በድጋሚ ይሞክሩ።")
         else:
@@ -128,36 +113,31 @@ async def handle_buttons(update: Update, context: ContextTypes.DEFAULT_TYPE):
             conn.commit()
             await update.message.reply_text("🎉 **እንኳን ደስ አለዎት!** 🎉\n🎁 የ 4 ሰዓት ቦነስዎ ተለቋል!\n💰 **+10.00 ETB** በነፃ ወደ ሂሳብዎ ተጨምሯል።")
         conn.close()
-
-    elif text == '🔊 Sound Settings':
+elif text == '🔊 Sound Settings':
         conn = sqlite3.connect(DB_FILE)
         cursor = conn.cursor()
         cursor.execute("SELECT muted FROM sound_settings WHERE user_id = ?", (user_id,))
         row = cursor.fetchone()
         status = row if row else 0
         conn.close()
-        
-        current_status = "🔕 ድምፅ አልባ (Muted)" if status == 1 else "🔊 በድምፅ (Unmuted)"
+         current_status = "🔕 ድምፅ አልባ (Muted)" if status == 1 else "🔊 በድምፅ (Unmuted)"
         inline_sound = InlineKeyboardMarkup([
             [InlineKeyboardButton(text="🔊 በድምፅ አድርግ", callback_data="sound_on"),
              InlineKeyboardButton(text="🔕 ድምፅ አልባ አድርግ", callback_data="sound_off")]
         ])
         await update.message.reply_text(f"🎧 **የቁጥር ጥሪ የድምፅ ማስተካከያ**\n\nየአሁኑ ምርጫዎ፦ *{current_status}*\nቁጥር ሲጠራ ድምፅ እንዳይረብሽዎት መምረጥ ይችላሉ👇", reply_markup=inline_sound, parse_mode="Markdown")
-
-    elif text == '📊 Leaderboard':
+ elif text == '📊 Leaderboard':
         conn = sqlite3.connect(DB_FILE)
         cursor = conn.cursor()
         cursor.execute("SELECT username, total_wins FROM users ORDER BY total_wins DESC LIMIT 5")
         rows = cursor.fetchall()
         conn.close()
-        
-        board_text = "📊 🏆 **የቢንጎ ከፍተኛ አሸናፊዎች ሰሌዳ (Leaderboard)** 🏆 📊\n\n"
+         board_text = "📊 🏆 **የቢንጎ ከፍተኛ አሸናፊዎች ሰሌዳ (Leaderboard)** 🏆 📊\n\n"
         board_text += "🥇 **በቀን / በጠቅላላ ብዙ የበሉ፦**\n"
         for i, r in enumerate(rows):
             board_text += f"{i+1}. @{r} — `{r} ጊዜ` 🏆\n"
         await update.message.reply_text(board_text, parse_mode="Markdown")
-
-    elif text == '📢 Invite':
+  elif text == '📢 Invite':
         bot_username = context.bot.username
         ref_link = f"https://t.me{bot_username}?start=ref_{user_id}"
         invite_text = (
@@ -167,8 +147,7 @@ async def handle_buttons(update: Update, context: ContextTypes.DEFAULT_TYPE):
             f"🔗 የእርስዎ መጋበዣ ሊንክ👇\n`{ref_link}`"
         )
         await update.message.reply_text(invite_text, parse_mode="Markdown")
-        
-    elif text == '💰 Deposit':
+          elif text == '💰 Deposit':
         deposit_text = (
             "💰 **የቢንጎ መጫወቻ ብር ማስገቢያ መመሪያ** 💰\n\n"
             "የካርድ መግዣ ብር በሚከተሉት የባንክ አካውንቶች ያስገቡ👇\n\n"
@@ -179,8 +158,7 @@ async def handle_buttons(update: Update, context: ContextTypes.DEFAULT_TYPE):
             f"👉 ባለቤቱን ለማናገር፦ @{YOUR_TELEGRAM_USERNAME}"
         )
         await update.message.reply_text(deposit_text, parse_mode="Markdown")
-
-    elif text == '🏧 Withdraw':
+  elif text == '🏧 Withdraw':
         withdraw_text = (
             "🏧 **ያሸነፉትን ብር ማውጫ ገጽ** 🏧\n\n"
             f"💳 **የእርስዎ ቀሪ ሂሳብ፦** `{bal:.2f} ETB`\n"
@@ -194,7 +172,6 @@ async def add_balance_secure(update: Update, context: ContextTypes.DEFAULT_TYPE)
         target_user_id = int(context.args)
         amount = float(context.args)
         txn_id = str(context.args).upper()
-        
         conn = sqlite3.connect(DB_FILE)
         cursor = conn.cursor()
         cursor.execute("SELECT user_id FROM transactions WHERE txn_id = ?", (txn_id,))
@@ -202,9 +179,7 @@ async def add_balance_secure(update: Update, context: ContextTypes.DEFAULT_TYPE)
             await update.message.reply_text(f"🚨 **የተደገመ ደረሰኝ!** የግብይት ቁጥር `{txn_id}` ቀደም ሲል ጥቅም ላይ ውሏል።")
             conn.close()
             return
-        
-        cursor.execute("UPDATE users SET balance = balance + ? WHERE user_id = ?", (amount, target_user_id))
-
+         cursor.execute("UPDATE users SET balance = balance + ? WHERE user_id = ?", (amount, target_user_id))
 cursor.execute("INSERT INTO transactions (txn_id, user_id, amount) VALUES (?, ?, ?)", (txn_id, target_user_id, amount))
 conn.commit()
 conn.close()
@@ -272,6 +247,4 @@ app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, handle_buttons))
 app.run_polling()
 if name == 'main':
 main()
-
-
 ***
